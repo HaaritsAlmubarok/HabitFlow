@@ -18,7 +18,7 @@ function App() {
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       setIsInitialLoading(false)
-    }, 1000)
+    }, 2000)
 
     return () => window.clearTimeout(timeoutId)
   }, [])
