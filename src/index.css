@@ -3531,10 +3531,129 @@ input:focus-visible {
   }
 }
 
-.hf-statistics-loading {
-  padding: 28px 12px;
-  color: #788995;
+.hf-loading-animation {
+  display: grid;
+  min-height: 340px;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  color: #718493;
   font-size: 13px;
+  font-weight: 600;
+}
+
+.hf-loading-art {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+}
+
+.hf-loading-orbit {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(82, 119, 168, 0.18);
+  border-radius: 50%;
+  animation: hf-loading-spin 3.2s linear infinite;
+}
+
+.hf-loading-orbit::after {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #eef4f7;
+  border-radius: 50%;
+  background: #8db8a2;
+  box-shadow: 0 2px 8px rgba(90, 139, 117, 0.3);
+  content: '';
+}
+
+.hf-loading-orbit-inner {
+  inset: 14px;
+  border-color: rgba(141, 184, 162, 0.28);
+  animation-duration: 2.2s;
+  animation-direction: reverse;
+}
+
+.hf-loading-orbit-inner::after {
+  top: 5px;
+  left: 8px;
+  width: 6px;
+  height: 6px;
+  background: #82a2c3;
+}
+
+.hf-loading-core {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 19px;
+  background: linear-gradient(145deg, #f8fcff, #dce8ef);
+  box-shadow: var(--hf-shadow-soft);
+  color: var(--hf-primary);
+  animation: hf-loading-breathe 2.4s ease-in-out infinite;
+}
+
+.hf-loading-label {
+  animation: hf-loading-fade 1.8s ease-in-out infinite;
+}
+
+.hf-loading-animation.is-compact {
+  display: flex;
+  min-height: 100%;
+  justify-content: center;
+  gap: 11px;
+  font-size: 11px;
+}
+
+.hf-loading-animation.is-compact .hf-loading-art {
+  width: 38px;
+  height: 38px;
+}
+
+.hf-loading-animation.is-compact .hf-loading-orbit {
+  inset: 0;
+}
+
+.hf-loading-animation.is-compact .hf-loading-orbit::after {
+  top: 2px;
+  left: 4px;
+  width: 5px;
+  height: 5px;
+  border-width: 1px;
+}
+
+.hf-loading-animation.is-compact .hf-loading-orbit-inner {
+  inset: 6px;
+}
+
+.hf-loading-animation.is-compact .hf-loading-core {
+  width: 25px;
+  height: 25px;
+  border-radius: 9px;
+}
+
+@keyframes hf-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hf-loading-breathe {
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+@keyframes hf-loading-fade {
+  50% {
+    opacity: 0.55;
+  }
 }
 
 .hf-about-page {

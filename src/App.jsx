@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
+import LoadingAnimation from './components/LoadingAnimation.jsx'
 import AppLayout from './layouts/AppLayout.jsx'
 import About from './pages/About.jsx'
 import Dashboard from './pages/Dashboard.jsx'
@@ -26,11 +27,7 @@ function App() {
           path="statistics"
           element={
             <Suspense
-              fallback={
-                <div className="hf-statistics-loading" role="status">
-                  Loading statistics...
-                </div>
-              }
+              fallback={<LoadingAnimation label="Loading your statistics..." />}
             >
               <Statistics />
             </Suspense>

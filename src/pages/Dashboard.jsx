@@ -10,6 +10,7 @@ import {
 import DailyInspiration from '../components/dashboard/DailyInspiration.jsx'
 import HabitList from '../components/dashboard/HabitList.jsx'
 import QuickAddHabitModal from '../components/dashboard/QuickAddHabitModal.jsx'
+import LoadingAnimation from '../components/LoadingAnimation.jsx'
 import StatCard from '../components/dashboard/StatCard.jsx'
 import WeeklyProgress from '../components/dashboard/WeeklyProgress.jsx'
 import { createHabit, hasDuplicateHabit } from '../data/habits.js'
@@ -174,7 +175,9 @@ function Dashboard() {
                     <h2 className="hf-section-title">Habit Activity</h2>
                   </div>
                 </div>
-                <div aria-hidden="true" className="hf-chart-container" />
+                <div className="hf-chart-container">
+                  <LoadingAnimation compact label="Loading activity..." />
+                </div>
               </div>
             }
           >
