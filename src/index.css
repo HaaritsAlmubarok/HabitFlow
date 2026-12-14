@@ -3542,6 +3542,16 @@ input:focus-visible {
   font-weight: 600;
 }
 
+.hf-loading-animation.is-fullscreen {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.78), transparent 25rem),
+    var(--hf-background);
+}
+
 .hf-loading-art {
   position: relative;
   display: grid;

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import LoadingAnimation from './components/LoadingAnimation.jsx'
 import AppLayout from './layouts/AppLayout.jsx'
@@ -13,6 +13,25 @@ import WeeklyGoals from './pages/WeeklyGoals.jsx'
 const Statistics = lazy(() => import('./pages/Statistics.jsx'))
 
 function App() {
+  const [isInitialLoading, setIsInitialLoading] = useState(true)
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setIsInitialLoading(false)
+    }, 1000)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [])
+
+  if (isInitialLoading) {
+    return (
+      <LoadingAnimation
+        fullScreen
+        label="Preparing your HabitFlow..."
+      />
+    )
+  }
+
   return (
     <Routes>
       <Route element={<AppLayout />}>

@@ -1,10 +1,10 @@
 import { Sprout } from 'lucide-react'
 
-function LoadingAnimation({ label, compact = false }) {
+function LoadingAnimation({ label, compact = false, fullScreen = false }) {
   return (
     <div
       aria-live="polite"
-      className={`hf-loading-animation${compact ? ' is-compact' : ''}`}
+      className={`hf-loading-animation${compact ? ' is-compact' : ''}${fullScreen ? ' is-fullscreen' : ''}`}
       role="status"
     >
       <span aria-hidden="true" className="hf-loading-art">
